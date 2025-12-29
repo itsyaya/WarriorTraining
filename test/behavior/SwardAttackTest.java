@@ -1,7 +1,4 @@
-/**
- * Clean test for SwardAttack behavior.
- * Verifies that SwardAttack implements AttackBehavior correctly and returns expected output.
- */
+
 public class SwardAttackTest {
     
     private static int testCount = 0;
