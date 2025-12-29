@@ -1,7 +1,4 @@
-/**
- * Master test runner for all Warrior project tests.
- * Executes all test suites and provides a comprehensive summary.
- */
+
 public class AllTests {
     
     private static int totalTests = 0;
