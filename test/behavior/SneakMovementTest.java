@@ -1,7 +1,4 @@
-/**
- * Clean test for SneakMovement behavior.
- * Verifies that SneakMovement implements MoveBehavior correctly and returns expected output.
- */
+
 public class SneakMovementTest {
     
     private static int testCount = 0;
