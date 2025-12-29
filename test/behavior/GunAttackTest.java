@@ -1,7 +1,4 @@
-/**
- * Clean test for GunAttack behavior.
- * Verifies that GunAttack implements AttackBehavior correctly and returns expected output.
- */
+
 public class GunAttackTest {
     
     private static int testCount = 0;

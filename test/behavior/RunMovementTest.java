@@ -1,7 +1,4 @@
-/**
- * Clean test for RunMovement behavior.
- * Verifies that RunMovement implements MoveBehavior correctly and returns expected output.
- */
+
 public class RunMovementTest {
     
     private static int testCount = 0;
