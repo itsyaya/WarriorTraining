@@ -12,7 +12,6 @@ public class GunAttackTest {
         testGunAttackConsistency();
         testMultipleGunAttackInstances();
         
-
         System.out.println("\n=== Test Summary ===");
         System.out.println("Total Tests: " + testCount);
         System.out.println("Passed: " + passCount);
