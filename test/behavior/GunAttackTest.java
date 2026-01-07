@@ -12,7 +12,7 @@ public class GunAttackTest {
         testGunAttackConsistency();
         testMultipleGunAttackInstances();
         
-        // Print test summary
+
         System.out.println("\n=== Test Summary ===");
         System.out.println("Total Tests: " + testCount);
         System.out.println("Passed: " + passCount);
@@ -53,7 +53,6 @@ public class GunAttackTest {
         try {
             Warrior.AttackBehavior gunAttack = new GunAttack();
             
-            // Test multiple calls return consistent results
             String result1 = gunAttack.attack();
             String result2 = gunAttack.attack();
             String result3 = gunAttack.attack();
@@ -72,7 +71,6 @@ public class GunAttackTest {
     
     private static void testMultipleGunAttackInstances() {
         try {
-            // Test that multiple instances behave the same way
             Warrior.AttackBehavior gunAttack1 = new GunAttack();
             Warrior.AttackBehavior gunAttack2 = new GunAttack();
             
