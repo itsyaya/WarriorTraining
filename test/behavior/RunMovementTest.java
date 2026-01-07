@@ -12,7 +12,6 @@ public class RunMovementTest {
         testRunMovementConsistency();
         testMultipleRunMovementInstances();
         
-        // Print test summary
         System.out.println("\n=== Test Summary ===");
         System.out.println("Total Tests: " + testCount);
         System.out.println("Passed: " + passCount);
@@ -52,8 +51,7 @@ public class RunMovementTest {
     private static void testRunMovementConsistency() {
         try {
             Warrior.MoveBehavior runMovement = new RunMovement();
-            
-            // Test multiple calls return consistent results
+
             String result1 = runMovement.move();
             String result2 = runMovement.move();
             String result3 = runMovement.move();
@@ -72,7 +70,7 @@ public class RunMovementTest {
     
     private static void testMultipleRunMovementInstances() {
         try {
-            // Test that multiple instances behave the same way
+
             Warrior.MoveBehavior runMovement1 = new RunMovement();
             Warrior.MoveBehavior runMovement2 = new RunMovement();
             
