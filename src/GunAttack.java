@@ -4,3 +4,5 @@ public class GunAttack implements Warrior.AttackBehavior {
         return "Shoots a bullet";
     }
 }
+
+
