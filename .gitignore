@@ -2,3 +2,8 @@ target/
 bin/
 *.class
 .DS_Store
+.idea/
+.vscode/
+*.iml
+*.log
+

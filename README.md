@@ -70,13 +70,17 @@ src/
 			entities/    Player, enemies, projectiles, shared actor model
 			input/       Configurable controls and key state tracking
 			ui/          HUD, overlays, JavaFX scene composition
-			util/        Math and vector helpers
-		resources/assets/
+			config/      Runtime constants and app configuration
+			utils/       Math and vector helpers
+		resources/
+			assets/      Placeholders for images, sprites, and audio
 			styles/      Application CSS
 	test/
 		java/com/warriortraining/
 			behaviors/   Unit tests for movement and attack strategies
 			entities/    Unit tests for player behavior switching
+docs/
+	ARCHITECTURE.md  Architecture and design rationale
 ```
 
 ## Technologies Used
@@ -111,3 +115,10 @@ mvn test
 ```
 
 The tests focus on strategy behavior correctness and player equipment switching to keep the action systems stable as the game expands.
+
+## Design Decisions
+
+- Uses a loop-driven architecture rather than controller-heavy UI logic for deterministic frame updates
+- Keeps rendering (`GameRenderer`) independent from world simulation (`GameWorld`)
+- Uses Strategy pattern for attack and movement loadouts to enable runtime swapping
+- Centralizes runtime constants in `config/GameConfig` to avoid magic numbers at integration points
