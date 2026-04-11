@@ -1,7 +1,6 @@
 package com.warriortraining.engine;
 
 import com.warriortraining.behaviors.attack.AttackStyle;
-import com.warriortraining.behaviors.attack.GunAttackStrategy;
 import com.warriortraining.behaviors.attack.SwordAttackStrategy;
 import com.warriortraining.behaviors.movement.RunMovementStrategy;
 import com.warriortraining.engine.effects.FloatingText;
@@ -135,47 +134,15 @@ public final class GameWorld implements CombatWorld {
         double range,
         double halfAngleRadians
     ) {
-        double directionLength = Math.hypot(directionX, directionY);
-        double normalizedX = directionLength > 0.0001 ? directionX / directionLength : attacker.getFacingX();
-        double normalizedY = directionLength > 0.0001 ? directionY / directionLength : attacker.getFacingY();
+        double[] direction = normalizedDirection(attacker, directionX, directionY);
         double minimumDot = Math.cos(halfAngleRadians);
-        CombatActor nearest = null;
-        double nearestDistanceSquared = range * range;
+        double maximumDistanceSquared = range * range;
 
         if (attacker.getTeam() == Team.PLAYER) {
-            for (EnemyRaider enemy : enemies) {
-                if (!enemy.isAlive()) {
-                    continue;
-                }
-
-                double offsetX = enemy.getX() - attacker.getX();
-                double offsetY = enemy.getY() - attacker.getY();
-                double distanceSquared = offsetX * offsetX + offsetY * offsetY;
-                if (distanceSquared > nearestDistanceSquared || distanceSquared <= 0.0001) {
-                    continue;
-                }
-
-                double distance = Math.sqrt(distanceSquared);
-                double dot = (offsetX * normalizedX + offsetY * normalizedY) / distance;
-                if (dot >= minimumDot) {
-                    nearest = enemy;
-                    nearestDistanceSquared = distanceSquared;
-                }
-            }
-        } else if (player.isAlive()) {
-            double offsetX = player.getX() - attacker.getX();
-            double offsetY = player.getY() - attacker.getY();
-            double distanceSquared = offsetX * offsetX + offsetY * offsetY;
-            if (distanceSquared <= nearestDistanceSquared && distanceSquared > 0.0001) {
-                double distance = Math.sqrt(distanceSquared);
-                double dot = (offsetX * normalizedX + offsetY * normalizedY) / distance;
-                if (dot >= minimumDot) {
-                    nearest = player;
-                }
-            }
+            return findNearestEnemyInArc(attacker, direction[0], direction[1], minimumDot, maximumDistanceSquared);
         }
 
-        return nearest;
+        return isActorInsideArc(attacker, player, direction[0], direction[1], minimumDot, maximumDistanceSquared) ? player : null;
     }
 
     @Override
@@ -345,5 +312,63 @@ public final class GameWorld implements CombatWorld {
 
         enemies.add(new EnemyRaider(spawnX, spawnY, 72.0 + wave * 8.0, random.nextDouble() * Math.PI * 2.0));
         impactPulses.add(new ImpactPulse(spawnX, spawnY, 36.0, 0.25, AttackStyle.ENEMY_STRIKE));
+    }
+
+    private double[] normalizedDirection(CombatActor attacker, double directionX, double directionY) {
+        double directionLength = Math.hypot(directionX, directionY);
+        if (directionLength > 0.0001) {
+            return new double[] {directionX / directionLength, directionY / directionLength};
+        }
+        return new double[] {attacker.getFacingX(), attacker.getFacingY()};
+    }
+
+    private CombatActor findNearestEnemyInArc(
+        CombatActor attacker,
+        double directionX,
+        double directionY,
+        double minimumDot,
+        double maximumDistanceSquared
+    ) {
+        CombatActor nearest = null;
+        double nearestDistanceSquared = maximumDistanceSquared;
+
+        for (EnemyRaider enemy : enemies) {
+            if (isActorInsideArc(attacker, enemy, directionX, directionY, minimumDot, nearestDistanceSquared)) {
+                nearest = enemy;
+                nearestDistanceSquared = squaredDistance(attacker, enemy);
+            }
+        }
+
+        return nearest;
+    }
+
+    private boolean isActorInsideArc(
+        CombatActor attacker,
+        CombatActor target,
+        double directionX,
+        double directionY,
+        double minimumDot,
+        double maximumDistanceSquared
+    ) {
+        if (target == null || !target.isAlive()) {
+            return false;
+        }
+
+        double offsetX = target.getX() - attacker.getX();
+        double offsetY = target.getY() - attacker.getY();
+        double distanceSquared = offsetX * offsetX + offsetY * offsetY;
+        if (distanceSquared <= 0.0001 || distanceSquared > maximumDistanceSquared) {
+            return false;
+        }
+
+        double distance = Math.sqrt(distanceSquared);
+        double dot = (offsetX * directionX + offsetY * directionY) / distance;
+        return dot >= minimumDot;
+    }
+
+    private double squaredDistance(CombatActor left, CombatActor right) {
+        double offsetX = right.getX() - left.getX();
+        double offsetY = right.getY() - left.getY();
+        return offsetX * offsetX + offsetY * offsetY;
     }
 }
