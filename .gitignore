@@ -1,9 +1,18 @@
-target/
-bin/
+.gradle/
+build/
+*/build/
+local.properties
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
 *.class
-.DS_Store
+*.keystore
+*.jks
+*.log
 .idea/
 .vscode/
 *.iml
-*.log
+.DS_Store
 
