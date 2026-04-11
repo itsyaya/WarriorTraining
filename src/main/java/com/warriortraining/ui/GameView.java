@@ -1,6 +1,7 @@
 package com.warriortraining.ui;
 
 import com.warriortraining.engine.GameController;
+import com.warriortraining.config.GameConfig;
 import com.warriortraining.input.InputConfig;
 import com.warriortraining.input.InputState;
 import java.util.Objects;
@@ -14,13 +15,10 @@ import javafx.scene.layout.StackPane;
 
 public final class GameView {
 
-    private static final double INITIAL_WIDTH = 1280.0;
-    private static final double INITIAL_HEIGHT = 720.0;
-
     private GameController gameController;
 
     public Scene createScene() {
-        Canvas canvas = new Canvas(INITIAL_WIDTH, INITIAL_HEIGHT);
+        Canvas canvas = new Canvas(GameConfig.WINDOW_WIDTH, GameConfig.WINDOW_HEIGHT);
         HudPane hudPane = new HudPane();
         ControlsPane controlsPane = new ControlsPane();
         MenuOverlay menuOverlay = new MenuOverlay();
@@ -48,9 +46,9 @@ public final class GameView {
         canvas.widthProperty().bind(root.widthProperty());
         canvas.heightProperty().bind(root.heightProperty());
 
-        Scene scene = new Scene(root, INITIAL_WIDTH, INITIAL_HEIGHT);
+        Scene scene = new Scene(root, GameConfig.WINDOW_WIDTH, GameConfig.WINDOW_HEIGHT);
         scene.getStylesheets().add(
-            Objects.requireNonNull(getClass().getResource("/assets/styles/game.css"), "Missing game stylesheet").toExternalForm()
+            Objects.requireNonNull(getClass().getResource("/styles/game.css"), "Missing game stylesheet").toExternalForm()
         );
 
         scene.setOnKeyPressed(event -> inputState.handlePressed(event.getCode()));
