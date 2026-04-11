@@ -1,7 +1,7 @@
 package com.warriortraining.entities;
 
-import com.warriortraining.util.MathUtil;
-import com.warriortraining.util.Vector2;
+import com.warriortraining.utils.MathUtil;
+import com.warriortraining.utils.Vector2;
 
 public abstract class CombatActor {
 
