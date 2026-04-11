@@ -4,6 +4,7 @@ import com.warriortraining.behaviors.attack.GunAttackStrategy;
 import com.warriortraining.behaviors.attack.SwordAttackStrategy;
 import com.warriortraining.behaviors.movement.RunMovementStrategy;
 import com.warriortraining.behaviors.movement.SneakMovementStrategy;
+import com.warriortraining.config.GameConfig;
 import com.warriortraining.input.InputAction;
 import com.warriortraining.input.InputConfig;
 import com.warriortraining.input.InputState;
@@ -13,9 +14,6 @@ import com.warriortraining.ui.MenuOverlay;
 import javafx.scene.canvas.Canvas;
 
 public final class GameController {
-
-    private static final double ARENA_WIDTH = 1600.0;
-    private static final double ARENA_HEIGHT = 900.0;
 
     private final Canvas canvas;
     private final InputState inputState;
@@ -41,8 +39,8 @@ public final class GameController {
         this.hudPane = hudPane;
         this.controlsPane = controlsPane;
         this.menuOverlay = menuOverlay;
-        this.gameWorld = new GameWorld(ARENA_WIDTH, ARENA_HEIGHT);
-        this.gameRenderer = new GameRenderer(ARENA_WIDTH, ARENA_HEIGHT);
+        this.gameWorld = new GameWorld(GameConfig.ARENA_WIDTH, GameConfig.ARENA_HEIGHT);
+        this.gameRenderer = new GameRenderer(GameConfig.ARENA_WIDTH, GameConfig.ARENA_HEIGHT);
         this.gameLoop = new GameLoop(this::update, this::render);
 
         controlsPane.setControlsText(inputConfig.describeControls());

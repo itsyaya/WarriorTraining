@@ -11,7 +11,7 @@ import com.warriortraining.entities.CombatActor;
 import com.warriortraining.entities.EnemyRaider;
 import com.warriortraining.entities.PlayerWarrior;
 import com.warriortraining.entities.Projectile;
-import com.warriortraining.util.MathUtil;
+import com.warriortraining.utils.MathUtil;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.CycleMethod;
