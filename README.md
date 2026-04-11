@@ -1,124 +1,112 @@
-# Warrior Training
+# Warrior Training Android
 
-Warrior Training is a polished 2D JavaFX action prototype built around the Strategy pattern. You control a battle-hardened warrior inside a stylized arena, switch instantly between sword and gun combat, alternate between run and sneak movement styles, and survive against aggressive enemy raiders.
-
-## Project Overview
-
-The original repository contained a minimal strategy-pattern exercise. It has been rebuilt into a production-ready game prototype with a layered architecture, a real-time game loop, AI-driven enemies, collision detection, combat feedback, HUD overlays, configurable controls, and automated tests for core behavior logic.
+Warrior Training is now a native Android action game prototype built for Play Store delivery. The app uses a SurfaceView render loop, touch controls, runtime-swappable strategy behaviors for movement and attack, lightweight persistence, and release-ready Android packaging settings.
 
 ## Features
 
-- Real-time JavaFX game loop with delta-time movement
-- Player-controlled warrior with responsive keyboard controls
-- Strategy-based combat switching between sword and gun attacks
-- Strategy-based movement switching between run and sneak modes
-- Enemy AI with pursuit, strafing, melee pressure, and wave scaling
-- Health system, damage numbers, hit flashes, impact pulses, and screen shake
-- Collision detection for melee range and projectile combat
-- Layered UI with HUD, controls panel, pause screen, and game-over screen
-- Canvas-based stylized character rendering and animated combat effects
-- Maven build with JUnit 5 unit tests
+- Native Android app module with modern Gradle + AndroidX setup
+- 60 FPS target game loop with delta-time updates
+- Touch joystick movement and combat buttons
+- Runtime behavior swapping:
+	- Attack: Sword or Gun
+	- Movement: Run or Sneak
+- Enemy spawning, collision detection, health, and score
+- Start menu, pause dialog, and settings screen
+- SharedPreferences persistence for best score and audio toggles
+- Audio lifecycle handling on pause/resume
+- Adaptive icon and splash theme
+- Release build configured with R8 + resource shrinking
 
-## Visuals
+## Mobile Controls
 
-The game uses hand-authored JavaFX rendering instead of external sprite packs, producing a clean prototype look with:
+- Left virtual joystick: move player
+- ATK button: attack continuously while pressed
+- WPN button: switch sword/gun
+- MOV button: switch run/sneak
+- Top-right pause button: open pause menu
 
-- Animated character silhouettes and weapon effects
-- Gradient arena backdrop and tactical grid treatment
-- HUD cards and menu overlays styled through CSS
+## Architecture Overview
 
-To capture a screenshot locally, run the game and use your OS screenshot tooling while the arena is active.
-
-## Controls
-
-- `WASD` or arrow keys: move
-- `Space`: attack
-- `1`: equip sword
-- `2`: equip gun
-- `3`: switch to run movement
-- `4`: switch to sneak movement
-- `Enter`: start or restart run
-- `Esc`: pause or resume
-
-## Installation
-
-### Prerequisites
-
-- JDK 21 or newer
-- Maven 3.9 or newer
-
-### Clone And Build
-
-```bash
-mvn clean test
-```
-
-## How To Run The Game
-
-```bash
-mvn javafx:run
-```
+- Game loop and rendering:
+	- [GameSurfaceView.java](app/src/main/java/com/warriortraining/mobile/game/GameSurfaceView.java)
+	- [GameWorld.java](app/src/main/java/com/warriortraining/mobile/game/GameWorld.java)
+	- [GameRenderer.java](app/src/main/java/com/warriortraining/mobile/game/GameRenderer.java)
+- Strategy pattern:
+	- [AttackBehavior.java](app/src/main/java/com/warriortraining/mobile/game/AttackBehavior.java)
+	- [MovementBehavior.java](app/src/main/java/com/warriortraining/mobile/game/MovementBehavior.java)
+	- [GunAttack.java](app/src/main/java/com/warriortraining/mobile/game/GunAttack.java)
+	- [SwordAttack.java](app/src/main/java/com/warriortraining/mobile/game/SwordAttack.java)
+	- [RunMovement.java](app/src/main/java/com/warriortraining/mobile/game/RunMovement.java)
+	- [SneakMovement.java](app/src/main/java/com/warriortraining/mobile/game/SneakMovement.java)
+- UI flow:
+	- [MainMenuActivity.java](app/src/main/java/com/warriortraining/mobile/ui/MainMenuActivity.java)
+	- [GameActivity.java](app/src/main/java/com/warriortraining/mobile/ui/GameActivity.java)
+	- [SettingsActivity.java](app/src/main/java/com/warriortraining/mobile/ui/SettingsActivity.java)
+- Persistence and audio:
+	- [GamePreferences.java](app/src/main/java/com/warriortraining/mobile/persistence/GamePreferences.java)
+	- [GameAudioEngine.java](app/src/main/java/com/warriortraining/mobile/audio/GameAudioEngine.java)
 
 ## Project Structure
 
 ```text
-src/
-	main/
-		java/com/warriortraining/
-			behaviors/   Strategy pattern implementations
-			engine/      Game loop, world state, renderer, effects
-			entities/    Player, enemies, projectiles, shared actor model
-			input/       Configurable controls and key state tracking
-			ui/          HUD, overlays, JavaFX scene composition
-			config/      Runtime constants and app configuration
-			utils/       Math and vector helpers
-		resources/
-			assets/      Placeholders for images, sprites, and audio
-			styles/      Application CSS
-	test/
-		java/com/warriortraining/
-			behaviors/   Unit tests for movement and attack strategies
-			entities/    Unit tests for player behavior switching
-docs/
-	ARCHITECTURE.md  Architecture and design rationale
+app/
+	src/main/java/com/warriortraining/mobile/
+		audio/
+		config/
+		entities/
+		game/
+		input/
+		persistence/
+		ui/
+	src/main/res/
+		layout/
+		drawable/
+		mipmap-anydpi-v26/
+		values/
+		xml/
+	src/main/assets/
+	src/test/java/
+	src/androidTest/java/
 ```
 
-## Technologies Used
+## Build And Run
 
-- Java 21
-- JavaFX
-- Maven
-- JUnit 5
+Prerequisites:
 
-## Architecture Notes
+- Android Studio Jellyfish+ or newer
+- Android SDK Platform 35
+- JDK 17
 
-- `GameController` coordinates input, world updates, and UI state
-- `GameLoop` manages frame timing with delta clamping for stable updates
-- `GameWorld` contains simulation state and combat resolution logic
-- `GameRenderer` handles drawing separately from gameplay logic
-- `AttackStrategy` and `MovementStrategy` implement clean runtime-swappable behaviors
+Run locally:
 
-## Future Improvements
+1. Open project in Android Studio.
+2. Sync Gradle.
+3. Run app on emulator or device (API 26+).
 
-- Audio and music layering
-- Additional enemy archetypes and boss encounters
-- Save data and progression
-- Environmental hazards and destructible cover
-- Options menu for runtime key rebinding
-
-## Testing
-
-Run the automated suite with:
+CLI build commands:
 
 ```bash
-mvn test
+gradle :app:assembleDebug
+gradle :app:bundleRelease
 ```
 
-The tests focus on strategy behavior correctness and player equipment switching to keep the action systems stable as the game expands.
+The release AAB is generated at:
 
-## Design Decisions
+```text
+app/build/outputs/bundle/release/app-release.aab
+```
 
-- Uses a loop-driven architecture rather than controller-heavy UI logic for deterministic frame updates
-- Keeps rendering (`GameRenderer`) independent from world simulation (`GameWorld`)
-- Uses Strategy pattern for attack and movement loadouts to enable runtime swapping
-- Centralizes runtime constants in `config/GameConfig` to avoid magic numbers at integration points
+## Play Store Readiness
+
+- Target SDK 35 and min SDK 26 in [app/build.gradle](app/build.gradle)
+- Adaptive launcher icon in [ic_launcher.xml](app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml)
+- Splash theme in [themes.xml](app/src/main/res/values/themes.xml)
+- Backup and app data config in [backup_rules.xml](app/src/main/res/xml/backup_rules.xml)
+- Release minification and shrinker enabled in [app/build.gradle](app/build.gradle)
+
+## Suggested Next Production Steps
+
+- Replace prototype generated tones with authored sound/music files
+- Add privacy policy URL in Play Console listing
+- Add Firebase Crashlytics and Android Vitals monitoring
+- Add automated screenshot and device matrix test pipeline
