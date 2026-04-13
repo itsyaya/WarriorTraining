@@ -1,6 +1,6 @@
 # Warrior Training Android
 
-Warrior Training is now a native Android action game prototype built for Play Store delivery. The app uses a SurfaceView render loop, touch controls, runtime-swappable strategy behaviors for movement and attack, lightweight persistence, and release-ready Android packaging settings.
+Warrior Training is a native Android action game prototype built for Play Store delivery. The app uses a SurfaceView render loop, touch controls, runtime-swappable strategy behaviors for movement and attack, lightweight persistence, and release-ready Android packaging settings.
 
 ## Features
 
