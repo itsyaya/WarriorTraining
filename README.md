@@ -95,18 +95,3 @@ The release AAB is generated at:
 ```text
 app/build/outputs/bundle/release/app-release.aab
 ```
-
-## Play Store Readiness
-
-- Target SDK 35 and min SDK 26 in [app/build.gradle](app/build.gradle)
-- Adaptive launcher icon in [ic_launcher.xml](app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml)
-- Splash theme in [themes.xml](app/src/main/res/values/themes.xml)
-- Backup and app data config in [backup_rules.xml](app/src/main/res/xml/backup_rules.xml)
-- Release minification and shrinker enabled in [app/build.gradle](app/build.gradle)
-
-## Suggested Next Production Steps
-
-- Replace prototype generated tones with authored sound/music files
-- Add privacy policy URL in Play Console listing
-- Add Firebase Crashlytics and Android Vitals monitoring
-- Add automated screenshot and device matrix test pipeline
